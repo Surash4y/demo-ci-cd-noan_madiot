@@ -1,6 +1,11 @@
 ﻿## TP 07
-| Run     | Heure | Durée | Lien du run |
-| ------- |-------|-------| ----------- |
-| prévu   | 11:30 | 5 min | —           |
-| 1er run |       |       |             |
-| 2e run  |       |       |             |
+| Run     | Heure | Durée | Lien du run                                                                            |
+| ------- |-------|-------|----------------------------------------------------------------------------------------|
+| prévu   | 11:30 | 5min  |                                                                                        |
+| 1er run | 11:30 | 25sec | https://github.com/Surash4y/demo-ci-cd-noan_madiot/actions/runs/49520212788/attempts/1 |
+| 2e run  | 11:40 | 22sec | https://github.com/Surash4y/demo-ci-cd-noan_madiot/actions/runs/49520212788            |
+Sur le premier run maven n'est pas trouvé
+sur le second run maven est trouvée dans le cache car j'imagine auto installée depuis la premeire run
+1er run : maven cache is not found
+2e run  : Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f
+Cause : au 1er run, aucun cache n'existait, donc Maven a téléchargé toutes les dépendances du projet depuis Maven Central, puis l'étape « Post setup-java » a sauvegardé ~/.m2/repository dans le cache ; au 2e run, ce cache (~23 MB) est restauré, donc les dépendances ne sont plus téléchargées, d'où le run plus court.
