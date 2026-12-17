@@ -20,3 +20,9 @@ TP 08 -
 5- refactor, on voit que c'est la meme structure de code qui s'execute on peut donc faire en sorte d'avoir une seule structure et qui change en fonction de minor, patchv, major.
 et les test sont encore verts
 
+7-hypothese : le build ne passera pas car la methode nextPatch n'est pas appelée.
+reel : le build passe meme si nextpatch nest pas appelée
+Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.83, but expected minimum is 0.99
+c'est ce qu'on a si le score minimum n'ets pas respecté
+
+
