@@ -25,8 +25,8 @@ reel : le build passe meme si nextpatch nest pas appelée
 Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.83, but expected minimum is 0.99
 c'est ce qu'on a si le score minimum n'ets pas respecté
 
-le pari annonçait nextPatch non appelée, c'est confirmé (en rouge). Mais le rapport 
-montre aussi deux throw jamais exécutés (nombres négatifs et lettres dans parse). 
+le pari annonçait nextPatch non appelée, c'est confirmé (en rouge). Mais le rapport
+montre aussi deux throw jamais exécutés (nombres négatifs et lettres dans parse).
 Le tout fait 83 % > 80 %, donc le build passe
 
 
@@ -36,11 +36,25 @@ Resultat : 11 tests verts, Version a 100 % des instructions couvertes (150/150),
 12-
 [ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ
 erreur renvoyé par les jobs
-Ce que la règle reproche : == compare l'adresse des deux String et non leur contenu, donc HEALTH=d
-own ne serait jamais reconnu.
+Ce que la règle reproche : == compare l'adresse des deux String et non leur contenu, donc HEALTH=down ne serait jamais reconnu.
 https://github.com/Surash4y/demo-ci-cd-noan_madiot/actions/runs/50091101141/job/154437203356?pr=2
 
-Local vs CI : même verdict (rouge avec le défaut, vert après correction), même règle ES_COMPARING_
-STRINGS_WITH_EQ.
-Différences d'environnement : langue des messages (FR en local, EN en CI) et JDK (25 en local, 21
-+ 25 en CI) ; elles ne changent pas le verdict.
+Local vs CI : même verdict (rouge avec le défaut, vert après correction), même règle ES_COMPARING_STRINGS_WITH_EQ.
+Différences d'environnement : langue des messages (FR en local, EN en CI) et JDK (25 en local, 21 + 25 en CI) ; elles ne changent pas le verdict.
+
+15- Echec volontaire sur main (run #20) : build (21) et (25) rouges, Tests (JDK 21/25) publiés malgré l'échec,
+une seule Issue ouverte (#3) par build (25), étape ignorée sur build (21). Issue refermée, main remis au vert.
+
+16- PR #4 (test casse sur la branche etape-16-test-casse) : build (21) et (25) rouges, etape
+"Open an Issue when main fails" ignoree sur les deux jobs, aucune Issue ouverte. PR fermee sans fusionner.
+Run : https://github.com/Surash4y/demo-ci-cd-noan_madiot/actions/runs/50100528095
+
+17- Ruleset "protection main" sur la branche par defaut : PR obligatoire (0 approbation),
+checks requis build (21) et build (25).
+
+18- Verdict (log de build (25), test-reporter) : expected: <9.9.9> but was: <1.4.3>
+Zone de fusion de la PR #4 : "All checks have failed" - "4 failing checks" ;
+"CI / build (21) (pull_request) Failing after 20s" Required ; "CI / build (25) (pull_request) Failing after 19s" Required ;
+bouton "Merge pull request" grise : la fusion est bloquee par le ruleset.
+Ecart : retirer un test de l'etape 8 ne fait tomber aucun check ici : sans eux Version etait deja a 83 % > 80 %,
+la PR resterait verte. Le blocage est donc montre avec un test casse.
