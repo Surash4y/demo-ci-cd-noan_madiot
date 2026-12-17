@@ -25,4 +25,10 @@ reel : le build passe meme si nextpatch nest pas appelée
 Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.83, but expected minimum is 0.99
 c'est ce qu'on a si le score minimum n'ets pas respecté
 
+le pari annonçait nextPatch non appelée, c'est confirmé (en rouge). Mais le rapport 
+montre aussi deux throw jamais exécutés (nombres négatifs et lettres dans parse). 
+Le tout fait 83 % > 80 %, donc le build passe
 
+
+8- tests ajoutes : nextPatch (1.4.2 -> 1.4.3), parse("a.b.c") rejete, new Version(-1,0,0) rejete, 1.4.3 > 1.4.2.
+Resultat : 11 tests verts, Version a 100 % des instructions couvertes (150/150), seuil remis a 0.80 : All coverage checks have been met.
