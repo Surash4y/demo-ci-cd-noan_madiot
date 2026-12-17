@@ -34,6 +34,7 @@ public final class App {
    * The probe a deployment watches. {@code HEALTH=down} makes it answer 503 without touching the
    * code: the rollback lab needs a failure it can cause on purpose, and reproduce.
    */
+
   static void health(HttpExchange exchange) throws IOException {
     boolean down = "down".equalsIgnoreCase(System.getenv("HEALTH"));
     if (down) {
