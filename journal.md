@@ -39,3 +39,8 @@ erreur renvoyé par les jobs
 Ce que la règle reproche : == compare l'adresse des deux String et non leur contenu, donc HEALTH=d
 own ne serait jamais reconnu.
 https://github.com/Surash4y/demo-ci-cd-noan_madiot/actions/runs/50091101141/job/154437203356?pr=2
+
+Local vs CI : même verdict (rouge avec le défaut, vert après correction), même règle ES_COMPARING_
+STRINGS_WITH_EQ.
+Différences d'environnement : langue des messages (FR en local, EN en CI) et JDK (25 en local, 21
++ 25 en CI) ; elles ne changent pas le verdict.
