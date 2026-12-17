@@ -11,3 +11,5 @@ sur le second run maven est trouvée dans le cache car j'imagine auto installée
 Cause : au 1er run, aucun cache n'existait, donc Maven a téléchargé toutes les dépendances du projet depuis Maven Central, puis l'étape « Post setup-java » a sauvegardé ~/.m2/repository dans le cache ; au 2e run, ce cache (~23 MB) est restauré, donc les dépendances ne sont plus téléchargées, d'où le run plus court.
 Je pense que c'est la branche 25 car c'est la version la plus récente
 run mvn -verify a pas fonctionné sur la branche 21 car elle est pas dans la bonne version (25)
+
+le job sera vert mais sans artifact, car par défaut l'upload ne fait qu'un avertissement s'il ne trouve rien
