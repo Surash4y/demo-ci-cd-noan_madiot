@@ -13,3 +13,4 @@ Je pense que c'est la branche 25 car c'est la version la plus récente
 run mvn -verify a pas fonctionné sur la branche 21 car elle est pas dans la bonne version (25)
 
 le job sera vert mais sans artifact, car par défaut l'upload ne fait qu'un avertissement s'il ne trouve rien
+Ligne de l'upload : `Warning: No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
