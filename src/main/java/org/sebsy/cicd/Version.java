@@ -33,15 +33,41 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
 
   /** A fix: only the patch moves. */
   public Version nextPatch() {
-    return new Version(major, minor, patch + 1);
+    return bump(Level.PATCH);
   }
 
   /** A feature: the minor moves and the patch goes back to zero. */
   public Version nextMinor() {
-    return new Version(major, minor + 1, 0);
+    return bump(Level.MINOR);
   }
 
-  public Version nextMajor() { return new Version(major + 1, 0, 0); }
+  /** A breaking change: the major moves, minor and patch go back to zero. */
+  public Version nextMajor() {
+    return bump(Level.MAJOR);
+  }
+
+  /** The three numbers, from the most significant to the least. */
+  private enum Level {
+    MAJOR,
+    MINOR,
+    PATCH
+  }
+
+  /** The one rule behind every release: the bumped level moves, the levels below it reset. */
+  private Version bump(Level bumped) {
+    return new Version(
+        next(major, Level.MAJOR, bumped),
+        next(minor, Level.MINOR, bumped),
+        next(patch, Level.PATCH, bumped));
+  }
+
+  private static int next(int value, Level level, Level bumped) {
+    int order = level.compareTo(bumped);
+    if (order < 0) {
+      return value; // above the bumped level: kept
+    }
+    return order == 0 ? value + 1 : 0; // the bumped level moves, the ones below reset
+  }
 
   @Override
   public int compareTo(Version other) {
