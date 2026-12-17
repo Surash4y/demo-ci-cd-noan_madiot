@@ -32,3 +32,15 @@ Le tout fait 83 % > 80 %, donc le build passe
 
 8- tests ajoutes : nextPatch (1.4.2 -> 1.4.3), parse("a.b.c") rejete, new Version(-1,0,0) rejete, 1.4.3 > 1.4.2.
 Resultat : 11 tests verts, Version a 100 % des instructions couvertes (150/150), seuil remis a 0.80 : All coverage checks have been met.
+
+12-
+[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ
+erreur renvoyé par les jobs
+Ce que la règle reproche : == compare l'adresse des deux String et non leur contenu, donc HEALTH=d
+own ne serait jamais reconnu.
+https://github.com/Surash4y/demo-ci-cd-noan_madiot/actions/runs/50091101141/job/154437203356?pr=2
+
+Local vs CI : même verdict (rouge avec le défaut, vert après correction), même règle ES_COMPARING_
+STRINGS_WITH_EQ.
+Différences d'environnement : langue des messages (FR en local, EN en CI) et JDK (25 en local, 21
++ 25 en CI) ; elles ne changent pas le verdict.

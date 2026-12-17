@@ -12,6 +12,11 @@ jobs:
   build:
     name: build (${{ matrix.java }})
     runs-on: ubuntu-latest
+    # A job-level block replaces the workflow one: contents: read must be repeated.
+    permissions:
+      contents: read
+      checks: write      # dorny/test-reporter publishes its report as a check
+      issues: write      # gh issue create, when main goes red
     strategy:
       fail-fast: false
       matrix:
@@ -27,9 +32,28 @@ jobs:
 
       - run: mvn -B verify
 
+      - uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+        if: always()
+        with:
+          name: Tests (JDK ${{ matrix.java }})   # required, and distinct per JDK
+          path: target/surefire-reports/*.xml
+          reporter: java-junit
+          use-actions-summary: 'false'   # v3 defaults to the run summary: publish a check instead
+
       - if: matrix.java == '25'
         uses: actions/upload-artifact@v7
         with:
           name: demo-cicd-jar
           path: target/demo-cicd-*.jar
           if-no-files-found: error
+
+      # Only on main, and only on one branch of the matrix: otherwise one red run opens two Issues.
+      - name: Open an Issue when main fails
+        if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25'
+        env:
+          GH_TOKEN: ${{ github.token }}   # gh refuses to run without it
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "CI rouge sur main - run #${{ github.run_number }}" \
+            --body "Le run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} a echoue sur main (commit ${{ github.sha }})."
